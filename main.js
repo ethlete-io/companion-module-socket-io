@@ -10,6 +10,7 @@ const SCORE_APP_TYPES = {
 	SIREN: 'siren',
 	SHOTCLOCK: 'shotclock',
 	RULEBREAKER: 'rulebreaker',
+	TORWAND_TIMER: 'torwand-timer',
 }
 
 class WebsocketInstance extends InstanceBase {
@@ -70,6 +71,8 @@ class WebsocketInstance extends InstanceBase {
 			{ name: 'Active Rulebreaker', variableId: 'dataActiveRuleBreaker' },
 			{ name: 'Active Rulebreaker Home/Away Side', variableId: 'dataActiveRuleBreakerSide' },
 			{ name: 'Timestamp from latest rulebreaker end event', variableId: 'dataLatestRuleBreakerEndTimestamp' },
+			{ name: 'Timestamp from latest torwand timer start event', variableId: 'dataTorwandTimerStart' },
+			{ name: 'Timestamp from latest torwand timer end event', variableId: 'dataTorwandTimerEnd' },
 		]
 		variables.forEach((variable) => {
 			variableDefinitions.push({
@@ -200,6 +203,18 @@ class WebsocketInstance extends InstanceBase {
 							dataLatestRuleBreakerEndTimestamp: data.end ?? null,
 							dataActiveRuleBreakerSide: data.side ?? null,
 						})
+						break
+					case SCORE_APP_TYPES.TORWAND_TIMER:
+						this.logMessage(`Torwand timer event ${JSON.stringify(data)}`, 'debug')
+
+						if ('end' in data) {
+							this.setVariableValues({ dataTorwandTimerEnd: Date.now() })
+						}
+
+						if (data.state === 'running') {
+							this.setVariableValues({ dataTorwandTimerStart: Date.now() })
+						}
+
 						break
 					default:
 						this.logMessage(`Event type ${type} not defined.`, 'error')

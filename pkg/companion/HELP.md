@@ -25,3 +25,12 @@ Whenever there is an incoming message it is possible to copy the whole massage o
 ### Available Variables
 
 - lastDataReceived: A unix timestamp when the last data has been received. Sometimes you need to do things whenever the server sends an update. If the sent data doesn't change during update you will not be able to detect if an update has been sent by the data alone. You can use a change of this variable to trigger everytime data is received.
+
+### Ethlete Score App
+
+The module joins the room `score-app` and listens for `score-event` messages.
+
+Torwandschießen (`type: 'torwand-timer'`):
+
+- dataTorwandTimerStart: Unix timestamp of the latest torwand timer start event (`data.state === 'running'`). Trigger the start sound on a change of this variable.
+- dataTorwandTimerEnd: Unix timestamp of the latest torwand timer end event (`data.end`). Trigger the end sound on a change of this variable.
